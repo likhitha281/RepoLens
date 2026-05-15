@@ -1,0 +1,70 @@
+{
+  "name": "expressjs/express",
+  "fileCount": 6,
+  "entryPoints": ["index.js"],
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "index.js",
+      "type": "api",
+      "x": 350,
+      "y": 50,
+      "desc": "Main entry point that exports the Express framework. Simply re-exports the createApplication function from lib/express.js to provide the public API.",
+      "connects": ["n2"]
+    },
+    {
+      "id": "n2",
+      "label": "lib/express.js",
+      "type": "api",
+      "x": 350,
+      "y": 150,
+      "desc": "Core factory module that creates Express application instances. Exports the createApplication function, middleware (json, urlencoded, static), and Router/Route constructors for building web applications.",
+      "connects": ["n3", "n4", "n5"]
+    },
+    {
+      "id": "n3",
+      "label": "lib/application.js",
+      "type": "model",
+      "x": 150,
+      "y": 280,
+      "desc": "Application prototype defining the Express app object. Contains methods for routing (use, route, all), configuration (set, get, enable), HTTP server creation (listen), view rendering, and request handling through the router.",
+      "connects": ["n6", "n7"]
+    },
+    {
+      "id": "n4",
+      "label": "lib/request.js",
+      "type": "model",
+      "x": 350,
+      "y": 280,
+      "desc": "Request prototype extending Node's http.IncomingMessage. Provides properties and methods for parsing request data including headers, query strings, content negotiation (accepts), IP addresses, protocols, and URL parsing.",
+      "connects": []
+    },
+    {
+      "id": "n5",
+      "label": "lib/response.js",
+      "type": "model",
+      "x": 550,
+      "y": 280,
+      "desc": "Response prototype extending Node's http.ServerResponse. Provides methods for sending responses including status codes, headers, cookies, redirects, file downloads, JSON/JSONP, and content rendering with various formats.",
+      "connects": ["n6"]
+    },
+    {
+      "id": "n6",
+      "label": "lib/utils.js",
+      "type": "util",
+      "x": 250,
+      "y": 420,
+      "desc": "Utility functions for Express internals. Includes HTTP method lists, ETag generation (strong/weak), MIME type normalization, query parser compilation, trust proxy configuration, and charset handling for content types.",
+      "connects": []
+    },
+    {
+      "id": "n7",
+      "label": "lib/view.js",
+      "type": "model",
+      "x": 450,
+      "y": 420,
+      "desc": "View class for template rendering. Handles view file lookup, template engine loading and caching, path resolution across view directories, and rendering templates with provided data and options.",
+      "connects": []
+    }
+  ]
+}
